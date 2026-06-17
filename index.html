@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>CharStudio Portfolio</title>
+<style>
+/* ============================================================
+   CharStudio Portfolio — Theme derived from logo gradient
+   Blue #3C4DF5  →  Purple #7842FC
+   ============================================================ */
+:root{
+  --brand-blue:#3C4DF5;
+  --brand-purple:#7842FC;
+  --grad:linear-gradient(135deg,#3C4DF5 0%,#7842FC 100%);
+  --grad-soft:linear-gradient(135deg,rgba(60,77,245,.12),rgba(120,66,252,.12));
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 10px 40px -12px rgba(80,64,248,.35);
+  --shadow-card:0 4px 24px -8px rgba(80,64,248,.22);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font-display:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+/* ---- LIGHT THEME ---- */
+[data-theme="light"]{
+  --bg:#F7F8FC;
+  --bg-elev:#FFFFFF;
+  --bg-elev-2:#FFFFFF;
+  --text:#13131A;
+  --text-soft:#5A5A6E;
+  --text-faint:#9A9AAC;
+  --border:rgba(20,20,40,.08);
+  --border-strong:rgba(20,20,40,.14);
+  --navbar-bg:rgba(247,248,252,.82);
+  --pattern-opacity:.05;
+  --pattern-color:#5040F8;
+  --input-bg:#F2F3FA;
+  --chip-bg:#EEF0FB;
+}
+/* ---- DARK THEME ---- */
+[data-theme="dark"]{
+  --bg:#0B0B14;
+  --bg-elev:#14141F;
+  --bg-elev-2:#1B1B29;
+  --text:#F4F4FA;
+  --text-soft:#B4B4C8;
+  --text-faint:#70708A;
+  --border:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+  --navbar-bg:rgba(11,11,20,.78);
+  --pattern-opacity:.06;
+  --pattern-color:#8A7BFF;
+  --input-bg:#1B1B29;
+  --chip-bg:#1E1E30;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  transition:background .45s var(--ease),color .45s var(--ease);
+  min-height:100vh;
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.05ms!important;scroll-behavior:auto}
+}
+
+/* ============ BACKGROUND LOGO PATTERN (banyak logo, dim) ============ */
+#bgPattern{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:var(--pattern-opacity);
+  transition:opacity .5s var(--ease);
+}
+#bgPattern.off{opacity:0}
+#bgPattern svg{width:100%;height:100%;display:block}
+
+/* glow accent blobs */
+.glow{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.glow.a{width:420px;height:420px;background:var(--brand-blue);top:-120px;left:-100px}
+.glow.b{width:380px;height:380px;background:var(--brand-purple);bottom:-140px;right:-90px}
+[data-theme="light"] .glow{opacity:.18}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative;z-index:2}
+main{position:relative;z-index:2}
+
+/* ============ NAVBAR ============ */
+.navbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--navbar-bg);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:12px 22px;
+  display:flex;align-items:center;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:var(--grad);
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 6px 18px -6px rgba(80,64,248,.6);
+}
+.brand-mark svg{width:23px;height:23px}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:1.18rem;letter-spacing:-.02em}
+.brand-name b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.nav-links{display:flex;gap:4px;margin-left:18px}
+.nav-link{
+  font-family:var(--font-display);font-weight:600;font-size:.92rem;
+  color:var(--text-soft);background:none;border:none;cursor:pointer;
+  padding:8px 14px;border-radius:10px;transition:.2s var(--ease);
+  position:relative;
+}
+.nav-link:hover{color:var(--text);background:var(--chip-bg)}
+.nav-link.active{color:#fff;background:var(--grad);box-shadow:0 4px 14px -4px rgba(80,64,248,.5)}
+
+.nav-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tool-btn{
+  width:40px;height:40px;border-radius:11px;border:1px solid var(--border-strong);
+  background:var(--bg-elev);color:var(--text);cursor:pointer;
+  display:grid;place-items:center;transition:.2s var(--ease);font-size:1rem;
+}
+.tool-btn:hover{border-color:var(--brand-purple);transform:translateY(-1px)}
+.lang-btn{width:auto;padding:0 13px;font-weight:700;font-size:.82rem;font-family:var(--font-display);gap:6px;display:flex;align-items:center}
+.lang-flag{font-size:1rem}
+
+/* hamburger (mobile) */
+.hamb{display:none}
+
+/* ============ SECTIONS ============ */
+.section{display:none;animation:fadeUp .5s var(--ease)}
+.section.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-weight:700;font-size:.74rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--brand-purple);
+  padding:6px 13px;border-radius:100px;background:var(--grad-soft);
+  border:1px solid var(--border);margin-bottom:18px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--grad)}
+
+h1.hero-title{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(2.2rem,6vw,4.1rem);line-height:1.04;letter-spacing:-.03em;
+  margin-bottom:18px;
+}
+h1.hero-title .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(1rem,2.4vw,1.18rem);color:var(--text-soft);max-width:560px;margin-bottom:30px}
+
+/* ============ HERO ============ */
+.hero{padding:64px 0 36px;text-align:left;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-art{position:relative;display:grid;place-items:center;min-height:300px}
+.hero-logo-ring{
+  width:min(320px,72vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(120,66,252,.18),transparent 62%);
+  display:grid;place-items:center;position:relative;
+  animation:floaty 6s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero-logo-ring::before{
+  content:"";position:absolute;inset:6%;border-radius:50%;
+  border:1.5px dashed var(--border-strong);
+  animation:spin 26s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-logo-mark{
+  width:46%;height:46%;background:var(--grad);border-radius:28%;
+  display:grid;place-items:center;
+  box-shadow:0 24px 60px -18px rgba(80,64,248,.65);
+  z-index:2;
+}
+.hero-logo-mark svg{width:58%;height:58%}
+
+.btn{
+  font-family:var(--font-display);font-weight:700;font-size:.96rem;
+  padding:14px 26px;border-radius:13px;border:none;cursor:pointer;
+  transition:.25s var(--ease);display:inline-flex;align-items:center;gap:9px;
+  text-decoration:none;
+}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px -12px rgba(80,64,248,.6)}
+.btn-ghost{background:var(--bg-elev);color:var(--text);border:1px solid var(--border-strong)}
+.btn-ghost:hover{border-color:var(--brand-purple);transform:translateY(-2px)}
+.btn-wa{background:#1FAF5B;color:#fff}
+.btn-wa:hover{background:#18934c;transform:translateY(-2px)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ============ CATEGORY CARDS ============ */
+.section-head{margin:8px 0 26px}
+.section-head h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.025em;margin-bottom:8px}
+.section-head p{color:var(--text-soft);max-width:520px}
+
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:14px}
+.cat-card{
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px 20px;cursor:pointer;transition:.28s var(--ease);position:relative;overflow:hidden;
+}
+.cat-card::after{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.28s var(--ease)}
+.cat-card:hover{transform:translateY(-5px);border-color:transparent;box-shadow:var(--shadow-card)}
+.cat-card:hover::after{opacity:.06}
+.cat-icon{
+  width:50px;height:50px;border-radius:14px;background:var(--grad-soft);
+  display:grid;place-items:center;margin-bottom:16px;font-size:1.5rem;
+  border:1px solid var(--border);position:relative;z-index:1;
+}
+.cat-card h3{font-family:var(--font-display);font-weight:700;font-size:1.08rem;margin-bottom:5px;position:relative;z-index:1}
+.cat-count{font-size:.84rem;color:var(--text-faint);position:relative;z-index:1}
+.cat-arrow{position:absolute;top:22px;right:20px;color:var(--text-faint);transition:.28s var(--ease);z-index:1}
+.cat-card:hover .cat-arrow{color:var(--brand-purple);transform:translate(3px,-3px)}
+
+/* ============ PORTFOLIO GRID ============ */
+.back-bar{display:flex;align-items:center;gap:14px;margin:6px 0 22px;flex-wrap:wrap}
+.back-btn{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);font-weight:600;
+  font-size:.9rem;color:var(--text-soft);background:var(--bg-elev);border:1px solid var(--border-strong);
+  padding:9px 15px;border-radius:11px;cursor:pointer;transition:.2s var(--ease);
+}
+.back-btn:hover{color:var(--text);border-color:var(--brand-purple)}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  font-family:var(--font-display);font-weight:600;font-size:.84rem;
+  padding:8px 15px;border-radius:100px;cursor:pointer;border:1px solid var(--border-strong);
+  background:var(--chip-bg);color:var(--text-soft);transition:.2s var(--ease);
+}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent}
+
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.port-card{
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:.28s var(--ease);display:flex;flex-direction:column;
+}
+.port-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-card);border-color:var(--border-strong)}
+.port-media{aspect-ratio:16/10;background:var(--chip-bg);position:relative;overflow:hidden}
+.port-media img{width:100%;height:100%;object-fit:cover;transition:.4s var(--ease)}
+.port-card:hover .port-media img{transform:scale(1.06)}
+.port-media .num{
+  position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:9px;
+  background:rgba(11,11,20,.6);backdrop-filter:blur(6px);color:#fff;
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:.8rem;
+}
+.port-media .cat-tag{
+  position:absolute;top:10px;right:10px;padding:5px 11px;border-radius:100px;
+  background:var(--grad);color:#fff;font-size:.7rem;font-weight:700;font-family:var(--font-display);
+  letter-spacing:.02em;
+}
+.port-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.port-body h3{font-family:var(--font-display);font-weight:700;font-size:1.02rem;line-height:1.3}
+.port-price{font-family:var(--font-display);font-weight:700;font-size:.92rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.port-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.port-link{font-size:.84rem;font-weight:600;color:var(--brand-purple);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.port-link:hover{text-decoration:underline}
+
+.skeleton{background:linear-gradient(90deg,var(--chip-bg) 25%,var(--input-bg) 50%,var(--chip-bg) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.sk-card{height:300px;border-radius:var(--radius)}
+
+#loadMoreWrap{display:flex;justify-content:center;padding:26px 0}
+.muted-note{text-align:center;color:var(--text-faint);font-size:.88rem;padding:18px}
+
+/* ============ CONSULT FORM ============ */
+.consult{
+  margin-top:48px;background:var(--bg-elev);border:1px solid var(--border);
+  border-radius:24px;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;
+  box-shadow:var(--shadow-card);
+}
+.consult::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--grad);opacity:.1;border-radius:50%;filter:blur(20px)}
+.consult-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center;position:relative;z-index:1}
+.consult h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.02em;margin-bottom:10px}
+.consult p{color:var(--text-soft);margin-bottom:6px}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-family:var(--font-display);font-weight:600;font-size:.84rem;margin-bottom:6px;color:var(--text-soft)}
+.input{
+  width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--border-strong);
+  background:var(--input-bg);color:var(--text);font-family:var(--font-body);font-size:.95rem;
+  transition:.2s var(--ease);outline:none;
+}
+.input:focus{border-color:var(--brand-purple);box-shadow:0 0 0 3px rgba(120,66,252,.15)}
+.input::placeholder{color:var(--text-faint)}
+textarea.input{resize:vertical;min-height:84px}
+
+/* ====== Contact list (WA / IG / Email) ====== */
+.contact-list{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.contact-item{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;
+  background:var(--input-bg);border:1px solid var(--border-strong);
+  text-decoration:none;color:var(--text);transition:.22s var(--ease);cursor:pointer;
+}
+.contact-item:hover{border-color:var(--brand-purple);transform:translateX(3px);box-shadow:0 6px 18px rgba(120,66,252,.16)}
+.contact-ic{
+  width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;background:var(--grad);font-size:18px;
+}
+.contact-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.contact-tx b{font-family:var(--font-display);font-size:.8rem;color:var(--text-faint);font-weight:600}
+.contact-tx i{font-style:normal;font-size:.95rem;font-weight:600;color:var(--text);word-break:break-all}
+
+/* ============ ABOUT ============ */
+.about-intro{font-size:1.1rem;color:var(--text-soft);max-width:680px;margin-bottom:38px}
+.reason-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:52px}
+.reason-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;transition:.28s var(--ease)}
+.reason-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-card)}
+.reason-num{font-family:var(--font-display);font-weight:800;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
+.reason-card h3{font-family:var(--font-display);font-weight:700;font-size:1.12rem;margin-bottom:8px}
+.reason-card p{color:var(--text-soft);font-size:.94rem}
+
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.team-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px;text-align:center;transition:.28s var(--ease)}
+.team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-card)}
+.team-photo{
+  width:92px;height:92px;border-radius:50%;margin:0 auto 16px;overflow:hidden;
+  background:var(--grad);display:grid;place-items:center;
+  box-shadow:0 10px 30px -10px rgba(80,64,248,.5);
+}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.team-photo svg{width:46%;height:46%}
+.team-card h3{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:4px}
+.team-role{color:var(--brand-purple);font-weight:600;font-size:.9rem;font-family:var(--font-display)}
+
+/* ============ PROFILE / AUTH ============ */
+.auth-wrap{max-width:440px;margin:20px auto 0}
+.auth-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:22px;padding:clamp(26px,4vw,38px);box-shadow:var(--shadow-card)}
+.auth-tabs{display:flex;gap:6px;background:var(--input-bg);padding:5px;border-radius:13px;margin-bottom:24px}
+.auth-tab{flex:1;text-align:center;font-family:var(--font-display);font-weight:700;font-size:.9rem;padding:10px;border-radius:9px;cursor:pointer;color:var(--text-soft);transition:.2s var(--ease);border:none;background:none}
+.auth-tab.active{background:var(--grad);color:#fff;box-shadow:0 4px 12px -4px rgba(80,64,248,.5)}
+
+.profile-card{max-width:520px;margin:20px auto 0;background:var(--bg-elev);border:1px solid var(--border);border-radius:22px;padding:clamp(26px,4vw,40px);box-shadow:var(--shadow-card)}
+.profile-head{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.profile-avatar{width:72px;height:72px;border-radius:20px;background:var(--grad);display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 28px -10px rgba(80,64,248,.6)}
+.profile-avatar svg{width:42%;height:42%}
+.profile-head .pname{font-family:var(--font-display);font-weight:800;font-size:1.4rem;letter-spacing:-.02em}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:700;font-size:.74rem;padding:5px 12px;border-radius:100px;margin-top:6px}
+.badge.reg{background:var(--chip-bg);color:var(--text-soft)}
+.badge.res{background:var(--grad);color:#fff}
+.profile-detail{display:flex;flex-direction:column;gap:2px;padding:16px 0;border-top:1px solid var(--border)}
+.profile-detail:last-of-type{border-bottom:1px solid var(--border)}
+.profile-detail .k{font-size:.78rem;color:var(--text-faint);font-weight:600;font-family:var(--font-display);letter-spacing:.03em;text-transform:uppercase}
+.profile-detail .v{font-size:1rem;color:var(--text);font-weight:500}
+.profile-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+
+/* ============ ADMIN ============ */
+.admin-lock{max-width:420px;margin:20px auto 0;text-align:center}
+.admin-lock .lock-ic{width:64px;height:64px;border-radius:18px;background:var(--grad-soft);border:1px solid var(--border);display:grid;place-items:center;margin:0 auto 18px;font-size:1.7rem}
+
+.admin-dash{display:none}
+.admin-dash.show{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:30px}
+.stat-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px;position:relative;overflow:hidden}
+.stat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.stat-val{font-family:var(--font-display);font-weight:800;font-size:2rem;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:.84rem;color:var(--text-soft);font-weight:600;margin-top:3px}
+
+.admin-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.admin-tab{font-family:var(--font-display);font-weight:600;font-size:.88rem;padding:9px 16px;border-radius:11px;cursor:pointer;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text-soft);transition:.2s var(--ease)}
+.admin-tab.active{background:var(--grad);color:#fff;border-color:transparent}
+.admin-pane{display:none}
+.admin-pane.show{display:block;animation:fadeUp .4s var(--ease)}
+
+.adm-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.adm-table th{text-align:left;font-family:var(--font-display);font-weight:700;font-size:.78rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid var(--border)}
+.adm-table td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.adm-table tr:hover td{background:var(--chip-bg)}
+.adm-thumb{width:54px;height:38px;border-radius:8px;object-fit:cover;background:var(--chip-bg)}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg-elev);cursor:pointer;font-size:.9rem;transition:.2s var(--ease)}
+.icon-btn:hover{border-color:var(--brand-purple)}
+.icon-btn.del:hover{border-color:#E5484D;color:#E5484D}
+.table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elev)}
+
+.admin-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:18px}
+.admin-card h3{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:18px}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* ============ MODAL ============ */
+.modal-back{position:fixed;inset:0;background:rgba(7,7,14,.6);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-back.show{display:flex;animation:fadeUp .25s var(--ease)}
+.modal{background:var(--bg-elev);border:1px solid var(--border-strong);border-radius:20px;padding:28px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.modal h3{font-family:var(--font-display);font-weight:800;font-size:1.3rem;margin-bottom:20px}
+.modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+
+/* ============ TOAST ============ */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);z-index:200;background:var(--bg-elev-2);border:1px solid var(--border-strong);color:var(--text);padding:14px 22px;border-radius:14px;font-family:var(--font-display);font-weight:600;font-size:.92rem;box-shadow:0 16px 50px -12px rgba(0,0,0,.4);transition:.4s var(--ease);max-width:90vw;display:flex;align-items:center;gap:10px}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.ok{border-left:4px solid #1FAF5B}
+#toast.err{border-left:4px solid #E5484D}
+
+/* ============ FOOTER ============ */
+.footer{margin-top:80px;border-top:1px solid var(--border);padding:38px 0 46px;position:relative;z-index:2}
+.footer-inner{max-width:var(--maxw);margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer .brand-name{font-size:1.05rem}
+.foot-links{display:flex;gap:16px}
+.foot-links a{color:var(--text-soft);text-decoration:none;font-size:.9rem;font-weight:500;transition:.2s var(--ease)}
+.foot-links a:hover{color:var(--brand-purple)}
+.foot-copy{color:var(--text-faint);font-size:.84rem}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:42px 0 20px}
+  .hero-art{order:-1;min-height:auto}
+  .hero-cta{justify-content:center}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .consult-grid{grid-template-columns:1fr;gap:24px}
+  .reason-grid,.team-grid{grid-template-columns:1fr 1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid2{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .nav-links{
+    position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:2px;
+    background:var(--navbar-bg);backdrop-filter:blur(18px);
+    padding:12px 16px;border-bottom:1px solid var(--border);
+    transform:translateY(-150%);transition:.35s var(--ease);margin-left:0;
+    box-shadow:0 20px 40px -16px rgba(0,0,0,.3);
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-link{width:100%;text-align:left;padding:12px 14px}
+  .hamb{display:grid}
+  .cat-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .port-grid{grid-template-columns:1fr}
+  .reason-grid,.team-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .lang-btn span.lang-text{display:none}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ===== BACKGROUND LOGO PATTERN (banyak logo S, redup) ===== -->
+<div id="bgPattern" aria-hidden="true">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- tile berisi satu logo S -->
+      <g id="sTile">
+        <path fill="var(--pattern-color)" fill-rule="evenodd" d="
+          M 43.43,75.92 L 30.82,75.57 L 21.89,73.12 L 13.66,68.21 L 9.72,64.62 L 6.22,60.25 L 2.01,52.01 L -0.09,42.56 L 0.44,32.05 L 2.01,26.44 L 4.64,20.49 L 9.72,13.31 L 16.29,7.44 L 23.64,3.24 L 31.17,0.79 L 37.65,-0.09 L 86.87,0.09 L 86.78,1.58 L 75.48,16.02 L 34.68,16.73 L 31.52,17.60 L 25.92,20.58 L 21.63,24.52 L 19.18,28.02 L 16.55,34.68 L 16.20,42.21 L 17.95,48.34 L 22.33,54.99 L 27.85,59.28 L 34.33,61.73 L 52.54,62.08 L 53.33,62.52 L 53.33,63.40 L 43.43,75.92 Z
+          M 73.91,94.31 L 25.74,94.31 L 25.31,93.87 L 25.31,93.17 L 35.46,80.04 L 37.13,78.72 L 72.85,78.55 L 75.13,77.85 L 78.63,75.74 L 81.70,72.15 L 83.10,69.00 L 83.80,63.05 L 82.75,58.67 L 80.82,55.34 L 76.36,51.58 L 71.45,50.18 L 50.09,50.35 L 45.71,48.77 L 43.17,45.36 L 42.64,41.33 L 43.87,38.00 L 46.94,35.29 L 49.56,34.59 L 71.45,34.59 L 76.71,35.11 L 82.14,36.69 L 87.22,39.49 L 92.21,43.78 L 96.06,49.04 L 97.99,53.06 L 99.74,59.37 L 100.09,66.20 L 98.86,73.38 L 96.06,79.86 L 91.86,85.46 L 86.69,89.75 L 80.74,92.73 L 73.91,94.31 Z"/>
+      </g>
+      <pattern id="logoPattern" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+        <use href="#sTile" transform="translate(20,20) scale(0.62)"/>
+        <use href="#sTile" transform="translate(95,95) scale(0.42)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#logoPattern)"/>
+  </svg>
+</div>
+<div class="glow a"></div>
+<div class="glow b"></div>
+
+<!-- reusable inline S mark for marks/avatars (white) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="sMark">
+      <path fill="#fff" fill-rule="evenodd" d="
+        M 43.43,75.92 L 30.82,75.57 L 21.89,73.12 L 13.66,68.21 L 9.72,64.62 L 6.22,60.25 L 2.01,52.01 L -0.09,42.56 L 0.44,32.05 L 2.01,26.44 L 4.64,20.49 L 9.72,13.31 L 16.29,7.44 L 23.64,3.24 L 31.17,0.79 L 37.65,-0.09 L 86.87,0.09 L 86.78,1.58 L 75.48,16.02 L 34.68,16.73 L 31.52,17.60 L 25.92,20.58 L 21.63,24.52 L 19.18,28.02 L 16.55,34.68 L 16.20,42.21 L 17.95,48.34 L 22.33,54.99 L 27.85,59.28 L 34.33,61.73 L 52.54,62.08 L 53.33,62.52 L 53.33,63.40 L 43.43,75.92 Z
+        M 73.91,94.31 L 25.74,94.31 L 25.31,93.87 L 25.31,93.17 L 35.46,80.04 L 37.13,78.72 L 72.85,78.55 L 75.13,77.85 L 78.63,75.74 L 81.70,72.15 L 83.10,69.00 L 83.80,63.05 L 82.75,58.67 L 80.82,55.34 L 76.36,51.58 L 71.45,50.18 L 50.09,50.35 L 45.71,48.77 L 43.17,45.36 L 42.64,41.33 L 43.87,38.00 L 46.94,35.29 L 49.56,34.59 L 71.45,34.59 L 76.71,35.11 L 82.14,36.69 L 87.22,39.49 L 92.21,43.78 L 96.06,49.04 L 97.99,53.06 L 99.74,59.37 L 100.09,66.20 L 98.86,73.38 L 96.06,79.86 L 91.86,85.46 L 86.69,89.75 L 80.74,92.73 L 73.91,94.31 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand" onclick="nav('home')">
+      <div class="brand-mark"><svg viewBox="0 0 100 95"><use href="#sMark"/></svg></div>
+      <div class="brand-name"><b id="brandLabel">CharStudio</b></div>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-nav="home" onclick="nav('home')">Home</button>
+      <button class="nav-link" data-nav="about" onclick="nav('about')">About Us</button>
+      <button class="nav-link" data-nav="profile" onclick="nav('profile')">Profile</button>
+      <button class="nav-link" data-nav="admin" onclick="nav('admin')">Admin</button>
+    </div>
+
+    <div class="nav-tools">
+      <button class="tool-btn lang-btn" id="langBtn" onclick="toggleLang()" title="Language">
+        <span class="lang-flag" id="langFlag">🇮🇩</span><span class="lang-text" id="langCode">ID</span>
+      </button>
+      <button class="tool-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">🌙</button>
+      <button class="tool-btn hamb" id="hambBtn" onclick="toggleMenu()" title="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="section show" id="sec-home">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-text">
+        <span class="eyebrow"><span class="dot"></span><span data-i18n="hero_badge">Creative Studio</span></span>
+        <h1 class="hero-title">
+          <span data-i18n="hero_t1">Desain, kode &</span><br>
+          <span class="accent" data-i18n="hero_t2">automasi</span> <span data-i18n="hero_t3">untuk brand kamu</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">Web app, desain media sosial, editing video, dan AI automation — dikerjakan dengan presisi dan estetika modern.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="scrollToConsult()"><span data-i18n="hero_cta1">Cek Harga Sekarang</span> →</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('catGrid').scrollIntoView({behavior:'smooth'})"><span data-i18n="hero_cta2">Lihat Portfolio</span></button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-logo-ring">
+          <div class="hero-logo-mark"><svg viewBox="0 0 100 95"><use href="#sMark"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section-head" id="catGrid" style="margin-top:30px">
+      <h2 data-i18n="cat_head">Layanan Kami</h2>
+      <p data-i18n="cat_sub">Pilih kategori untuk melihat contoh portfolio dan range harga.</p>
+    </div>
+    <div class="cat-grid" id="catCards"><!-- diisi JS --></div>
+
+    <!-- PORTFOLIO (muncul saat kategori diklik) -->
+    <div id="portfolioView" style="display:none;margin-top:40px">
+      <div class="back-bar">
+        <button class="back-btn" onclick="closePortfolio()">← <span data-i18n="back">Kembali</span></button>
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
+      <div class="port-grid" id="portGrid"></div>
+      <div id="loadMoreWrap"></div>
+    </div>
+
+    <!-- CONSULT -->
+    <div class="consult" id="consultBox">
+      <div class="consult-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span><span data-i18n="consult_badge">Konsultasi Gratis</span></span>
+          <h2 data-i18n="consult_head">Punya ide? Cek harganya.</h2>
+          <p data-i18n="consult_p1">Isi data singkat, lalu kami lanjutkan diskusi dan negosiasi harga langsung via WhatsApp.</p>
+          <p style="color:var(--text-faint);font-size:.88rem;margin-top:10px" data-i18n="consult_p2">Respon cepat di jam kerja • Tanpa biaya konsultasi</p>
+          <div class="contact-list" id="contactList">
+            <a class="contact-item" id="ctWa" target="_blank" rel="noopener">
+              <span class="contact-ic">💬</span>
+              <span class="contact-tx"><b data-i18n="ct_wa">WhatsApp</b><i id="ctWaVal">-</i></span>
+            </a>
+            <a class="contact-item" id="ctIg" target="_blank" rel="noopener">
+              <span class="contact-ic">📸</span>
+              <span class="contact-tx"><b>Instagram</b><i id="ctIgVal">-</i></span>
+            </a>
+            <a class="contact-item" id="ctMail">
+              <span class="contact-ic">✉️</span>
+              <span class="contact-tx"><b>Email</b><i id="ctMailVal">-</i></span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="form-row">
+            <label data-i18n="f_name">Nama</label>
+            <input class="input" id="cName" placeholder="Nama kamu">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_email">Email (Gmail)</label>
+            <input class="input" id="cEmail" type="email" placeholder="kamu@gmail.com">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_wa">No WhatsApp Aktif</label>
+            <input class="input" id="cWa" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_idea">Ceritakan ide kamu (opsional)</label>
+            <textarea class="input" id="cIdea" placeholder="Contoh: mau bikin web company profile + admin panel"></textarea>
+          </div>
+          <button class="btn btn-primary" id="btnConsult" style="width:100%;justify-content:center" onclick="submitConsult()">
+            <span data-i18n="f_submit">Cek Harga</span> →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section" id="sec-about">
+    <span class="eyebrow" style="margin-top:30px"><span class="dot"></span><span data-i18n="about_badge">Tentang Kami</span></span>
+    <div class="section-head">
+      <h2 data-i18n="about_head">Kenapa pilih kami?</h2>
+    </div>
+    <p class="about-intro" id="aboutIntro">—</p>
+
+    <div class="reason-grid" id="reasonGrid"><!-- JS --></div>
+
+    <div class="section-head">
+      <h2 data-i18n="team_head">Tim Kami</h2>
+      <p data-i18n="team_sub">Orang-orang di balik setiap proyek.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"><!-- JS --></div>
+  </section>
+
+  <!-- ===================== PROFILE ===================== -->
+  <section class="section" id="sec-profile">
+    <span class="eyebrow" style="margin-top:30px"><span class="dot"></span><span data-i18n="profile_badge">Member Area</span></span>
+    <div class="section-head"><h2 data-i18n="profile_head">Akun Saya</h2></div>
+
+    <!-- NOT logged in -->
+    <div class="auth-wrap" id="authWrap">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')" data-i18n="tab_login">Masuk</button>
+          <button class="auth-tab" id="tabReg" onclick="switchAuth('reg')" data-i18n="tab_reg">Daftar</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div id="loginForm">
+          <div class="form-row">
+            <label data-i18n="f_email">Email</label>
+            <input class="input" id="lEmail" type="email" placeholder="kamu@gmail.com">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_pass">Password</label>
+            <input class="input" id="lPass" type="password" placeholder="••••••••">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="doLogin()">
+            <span data-i18n="tab_login">Masuk</span>
+          </button>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="regForm" style="display:none">
+          <div class="form-row">
+            <label data-i18n="f_name">Nama Lengkap</label>
+            <input class="input" id="rName" placeholder="Nama kamu">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_email">Email</label>
+            <input class="input" id="rEmail" type="email" placeholder="kamu@gmail.com">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_wa">No HP / WhatsApp</label>
+            <input class="input" id="rWa" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_pass">Password</label>
+            <input class="input" id="rPass" type="password" placeholder="min. 6 karakter">
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="doRegister()">
+            <span data-i18n="tab_reg">Daftar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logged in -->
+    <div class="profile-card" id="profileCard" style="display:none">
+      <div class="profile-head">
+        <div class="profile-avatar"><svg viewBox="0 0 100 95"><use href="#sMark"/></svg></div>
+        <div>
+          <div class="pname" id="pName">—</div>
+          <span class="badge" id="pBadge">Regular</span>
+        </div>
+      </div>
+      <div class="profile-detail"><span class="k" data-i18n="f_email">Email</span><span class="v" id="pEmail">—</span></div>
+      <div class="profile-detail"><span class="k" data-i18n="f_wa">No HP</span><span class="v" id="pPhone">—</span></div>
+      <div class="profile-detail"><span class="k" data-i18n="f_status">Status</span><span class="v" id="pStatus">—</span></div>
+      <div class="profile-actions">
+        <button class="btn btn-wa" id="resellerBtn" style="display:none" onclick="contactReseller()">
+          💬 <span data-i18n="reseller_btn">Tanya Program Reseller</span>
+        </button>
+        <button class="btn btn-ghost" onclick="doLogout()"><span data-i18n="logout">Keluar</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ADMIN ===================== -->
+  <section class="section" id="sec-admin">
+    <span class="eyebrow" style="margin-top:30px"><span class="dot"></span><span data-i18n="admin_badge">Admin Panel</span></span>
+    <div class="section-head"><h2 data-i18n="admin_head">Dashboard Admin</h2></div>
+
+    <!-- LOCK -->
+    <div class="admin-lock" id="adminLock">
+      <div class="lock-ic">🔒</div>
+      <p style="color:var(--text-soft);margin-bottom:18px" data-i18n="admin_lock_p">Masukkan password admin untuk mengelola konten.</p>
+      <div class="auth-card" style="text-align:left">
+        <div class="form-row">
+          <label data-i18n="f_pass">Password Admin</label>
+          <input class="input" id="adminPw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdminLogin()">
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doAdminLogin()"><span data-i18n="admin_enter">Masuk Dashboard</span></button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="admin-dash" id="adminDash">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-val" id="stUsers">0</div><div class="stat-label" data-i18n="st_users">Total User</div></div>
+        <div class="stat-card"><div class="stat-val" id="stReseller">0</div><div class="stat-label" data-i18n="st_reseller">Reseller</div></div>
+        <div class="stat-card"><div class="stat-val" id="stServices">0</div><div class="stat-label" data-i18n="st_services">Total Jasa</div></div>
+        <div class="stat-card"><div class="stat-val" id="stClicks">0</div><div class="stat-label" data-i18n="st_clicks">Klik "Cek Harga"</div></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-pane="svc" onclick="adminTab('svc')" data-i18n="adm_t_svc">Kelola Jasa</button>
+        <button class="admin-tab" data-pane="set" onclick="adminTab('set')" data-i18n="adm_t_set">Kontak & Settings</button>
+        <button class="admin-tab" data-pane="abt" onclick="adminTab('abt')" data-i18n="adm_t_abt">About Us</button>
+      </div>
+
+      <!-- PANE: SERVICES -->
+      <div class="admin-pane show" id="pane-svc">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap">
+          <h3 style="font-family:var(--font-display);font-weight:700" data-i18n="adm_svc_h">Daftar Jasa</h3>
+          <button class="btn btn-primary" onclick="openServiceModal()">+ <span data-i18n="adm_add">Tambah Jasa</span></button>
+        </div>
+        <div class="table-scroll">
+          <table class="adm-table">
+            <thead><tr>
+              <th>ID</th><th data-i18n="th_media">Media</th><th data-i18n="th_title">Judul</th>
+              <th data-i18n="th_cat">Kategori</th><th data-i18n="th_price">Harga</th><th></th>
+            </tr></thead>
+            <tbody id="admSvcBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PANE: SETTINGS -->
+      <div class="admin-pane" id="pane-set">
+        <div class="admin-card">
+          <h3 data-i18n="adm_contact_h">Kontak Bisnis</h3>
+          <div class="form-grid2">
+            <div class="form-row">
+              <label data-i18n="f_wa_admin">No WhatsApp Admin (62...)</label>
+              <input class="input" id="setWa" placeholder="6281234567890">
+              <small style="color:var(--muted);font-size:12px;margin-top:4px;display:block" data-i18n="f_wa_hint">Boleh ketik 08xxx — otomatis diubah ke format 62xxx.</small>
+            </div>
+            <div class="form-row">
+              <label data-i18n="f_email_target">Email Tujuan (Cek Harga)</label>
+              <input class="input" id="setEmail" type="email" placeholder="charstudio.id@gmail.com">
+              <small style="color:var(--muted);font-size:12px;margin-top:4px;display:block" data-i18n="f_email_hint">Data form "Cek Harga" dikirim ke email ini.</small>
+            </div>
+          </div>
+          <div class="form-grid2">
+            <div class="form-row">
+              <label>Instagram URL</label>
+              <input class="input" id="setIg" placeholder="https://instagram.com/...">
+            </div>
+            <div class="form-row">
+              <label data-i18n="f_ig_handle">Username Instagram</label>
+              <input class="input" id="setIgHandle" placeholder="@charstudio.id">
+            </div>
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_brand">Nama Brand</label>
+            <input class="input" id="setBrand" placeholder="CharStudio">
+          </div>
+          <div class="form-row">
+            <label data-i18n="f_bg">Motif Background Logo</label>
+            <select class="input" id="setBg">
+              <option value="on" data-i18n="opt_on">Aktif</option>
+              <option value="off" data-i18n="opt_off">Nonaktif</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()"><span data-i18n="save">Simpan</span></button>
+        </div>
+        <div class="admin-card">
+          <h3 data-i18n="adm_pw_h">Ganti Password Admin</h3>
+          <div class="form-row">
+            <label data-i18n="f_new_pass">Password Baru</label>
+            <input class="input" id="setNewPw" type="password" placeholder="min. 5 karakter">
+          </div>
+          <button class="btn btn-ghost" onclick="changeAdminPw()"><span data-i18n="adm_pw_btn">Update Password</span></button>
+        </div>
+      </div>
+
+      <!-- PANE: ABOUT -->
+      <div class="admin-pane" id="pane-abt">
+        <div class="admin-card">
+          <h3 data-i18n="adm_about_h">Teks Promosi</h3>
+          <div class="form-row">
+            <label>Intro (Indonesia)</label>
+            <textarea class="input" id="abIntroId"></textarea>
+          </div>
+          <div class="form-row">
+            <label>Intro (English)</label>
+            <textarea class="input" id="abIntroEn"></textarea>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h3 data-i18n="adm_team_h">Profil Tim</h3>
+          <div id="abTeamWrap"></div>
+          <button class="btn btn-primary" onclick="saveAbout()" style="margin-top:8px"><span data-i18n="save">Simpan</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="brand">
+      <div class="brand-mark" style="width:32px;height:32px;border-radius:9px"><svg viewBox="0 0 100 95" style="width:19px;height:19px"><use href="#sMark"/></svg></div>
+      <div class="brand-name" id="footBrand">CharStudio</div>
+    </div>
+    <div class="foot-links">
+      <a href="#" onclick="nav('home');return false" data-i18n="nav_home">Home</a>
+      <a href="#" onclick="nav('about');return false" data-i18n="nav_about">About</a>
+      <a href="#" id="footIg" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="foot-copy">© <span id="year"></span> <span id="footCopyBrand">CharStudio</span>. <span data-i18n="rights">All rights reserved.</span></div>
+  </div>
+</footer>
+
+<!-- ===================== MODAL: SERVICE ===================== -->
+<div class="modal-back" id="svcModal">
+  <div class="modal">
+    <h3 id="svcModalTitle" data-i18n="modal_add">Tambah Jasa</h3>
+    <input type="hidden" id="svcRow" value="">
+    <div class="form-row">
+      <label data-i18n="th_cat">Kategori</label>
+      <select class="input" id="svcCat">
+        <option>Web App</option>
+        <option>Social Media Design</option>
+        <option>Editing</option>
+        <option>AI Automation</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label data-i18n="th_title">Judul Jasa</label>
+      <input class="input" id="svcTitle" placeholder="Judul jasa">
+    </div>
+    <div class="form-row">
+      <label data-i18n="f_media_url">Media URL (Foto/Video)</label>
+      <input class="input" id="svcMedia" placeholder="https://...">
+    </div>
+    <div class="form-row">
+      <label data-i18n="f_link">Link Contoh / Akses</label>
+      <input class="input" id="svcLink" placeholder="https://...">
+    </div>
+    <div class="form-row">
+      <label data-i18n="th_price">Range Harga</label>
+      <input class="input" id="svcPrice" placeholder="Rp 500.000 - Rp 1.500.000">
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('svcModal')" data-i18n="cancel">Batal</button>
+      <button class="btn btn-primary" onclick="saveService()" data-i18n="save">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><span id="toastIcon"></span><span id="toastMsg"></span></div>
+
+<script>
+/* ============================================================
+   CharStudio Portfolio — Client-side logic
+   ============================================================ */
+
+/* ---------- i18n dictionary ---------- */
+const I18N = {
+  id:{
+    hero_badge:'Creative Studio', hero_t1:'Desain, kode &', hero_t2:'automasi', hero_t3:'untuk brand kamu',
+    hero_sub:'Web app, desain media sosial, editing video, dan AI automation — dikerjakan dengan presisi dan estetika modern.',
+    hero_cta1:'Cek Harga Sekarang', hero_cta2:'Lihat Portfolio',
+    cat_head:'Layanan Kami', cat_sub:'Pilih kategori untuk melihat contoh portfolio dan range harga.',
+    back:'Kembali',
+    consult_badge:'Konsultasi Gratis', consult_head:'Punya ide? Cek harganya.',
+    consult_p1:'Isi data singkat, lalu kami lanjutkan diskusi dan negosiasi harga langsung via WhatsApp.',
+    consult_p2:'Respon cepat di jam kerja • Tanpa biaya konsultasi',
+    ct_wa:'WhatsApp',
+    f_name:'Nama', f_email:'Email (Gmail)', f_wa:'No WhatsApp Aktif', f_idea:'Ceritakan ide kamu (opsional)',
+    f_submit:'Cek Harga', f_pass:'Password', f_status:'Status',
+    about_badge:'Tentang Kami', about_head:'Kenapa pilih kami?',
+    team_head:'Tim Kami', team_sub:'Orang-orang di balik setiap proyek.',
+    profile_badge:'Member Area', profile_head:'Akun Saya',
+    tab_login:'Masuk', tab_reg:'Daftar', logout:'Keluar',
+    reseller_btn:'Tanya Program Reseller',
+    admin_badge:'Admin Panel', admin_head:'Dashboard Admin',
+    admin_lock_p:'Masukkan password admin untuk mengelola konten.', admin_enter:'Masuk Dashboard',
+    st_users:'Total User', st_reseller:'Reseller', st_services:'Total Jasa', st_clicks:'Klik "Cek Harga"',
+    adm_t_svc:'Kelola Jasa', adm_t_set:'Kontak & Settings', adm_t_abt:'About Us',
+    adm_svc_h:'Daftar Jasa', adm_add:'Tambah Jasa',
+    th_media:'Media', th_title:'Judul', th_cat:'Kategori', th_price:'Harga',
+    adm_contact_h:'Kontak Bisnis', f_wa_admin:'No WhatsApp Admin (62...)', f_wa_hint:'Boleh ketik 08xxx — otomatis diubah ke format 62xxx.', f_email_target:'Email Tujuan (Cek Harga)', f_email_hint:'Data form "Cek Harga" dikirim ke email ini.', f_ig_handle:'Username Instagram', f_brand:'Nama Brand', f_bg:'Motif Background Logo',
+    opt_on:'Aktif', opt_off:'Nonaktif', save:'Simpan',
+    adm_pw_h:'Ganti Password Admin', f_new_pass:'Password Baru', adm_pw_btn:'Update Password',
+    adm_about_h:'Teks Promosi', adm_team_h:'Profil Tim',
+    modal_add:'Tambah Jasa', modal_edit:'Edit Jasa', f_media_url:'Media URL (Foto/Video)', f_link:'Link Contoh / Akses',
+    cancel:'Batal', nav_home:'Home', nav_about:'About', rights:'Semua hak dilindungi.',
+    name:'Nama'
+  },
+  en:{
+    hero_badge:'Creative Studio', hero_t1:'Design, code &', hero_t2:'automation', hero_t3:'for your brand',
+    hero_sub:'Web apps, social media design, video editing, and AI automation — crafted with precision and modern aesthetics.',
+    hero_cta1:'Check Pricing Now', hero_cta2:'View Portfolio',
+    cat_head:'Our Services', cat_sub:'Pick a category to see portfolio samples and pricing ranges.',
+    back:'Back',
+    consult_badge:'Free Consultation', consult_head:'Got an idea? Check the price.',
+    consult_p1:'Fill in a few details, and we continue the discussion and price negotiation directly on WhatsApp.',
+    consult_p2:'Fast reply during work hours • No consultation fee',
+    ct_wa:'WhatsApp',
+    f_name:'Name', f_email:'Email (Gmail)', f_wa:'Active WhatsApp No', f_idea:'Tell us your idea (optional)',
+    f_submit:'Check Price', f_pass:'Password', f_status:'Status',
+    about_badge:'About Us', about_head:'Why choose us?',
+    team_head:'Our Team', team_sub:'The people behind every project.',
+    profile_badge:'Member Area', profile_head:'My Account',
+    tab_login:'Sign In', tab_reg:'Sign Up', logout:'Sign Out',
+    reseller_btn:'Ask About Reseller Program',
+    admin_badge:'Admin Panel', admin_head:'Admin Dashboard',
+    admin_lock_p:'Enter the admin password to manage content.', admin_enter:'Enter Dashboard',
+    st_users:'Total Users', st_reseller:'Resellers', st_services:'Total Services', st_clicks:'"Check Price" Clicks',
+    adm_t_svc:'Manage Services', adm_t_set:'Contact & Settings', adm_t_abt:'About Us',
+    adm_svc_h:'Service List', adm_add:'Add Service',
+    th_media:'Media', th_title:'Title', th_cat:'Category', th_price:'Price',
+    adm_contact_h:'Business Contact', f_wa_admin:'Admin WhatsApp No (62...)', f_wa_hint:'You can type 08xxx — auto-converted to 62xxx format.', f_email_target:'Target Email (Price Check)', f_email_hint:'The "Check Price" form data is sent to this email.', f_ig_handle:'Instagram Username', f_brand:'Brand Name', f_bg:'Logo Background Pattern',
+    opt_on:'On', opt_off:'Off', save:'Save',
+    adm_pw_h:'Change Admin Password', f_new_pass:'New Password', adm_pw_btn:'Update Password',
+    adm_about_h:'Promo Text', adm_team_h:'Team Profiles',
+    modal_add:'Add Service', modal_edit:'Edit Service', f_media_url:'Media URL (Photo/Video)', f_link:'Sample / Access Link',
+    cancel:'Cancel', nav_home:'Home', nav_about:'About', rights:'All rights reserved.',
+    name:'Name'
+  }
+};
+
+/* ============================================================
+   ⚙️  PENGATURAN UTAMA (EDIT DI SINI untuk versi standalone/Vercel)
+   ------------------------------------------------------------
+   Versi ini jalan TANPA backend. Untuk mengubah nomor WhatsApp,
+   Instagram, email tujuan, nama brand, dan daftar portfolio —
+   edit nilai di "settings" (STATE) di bawah dan di FALLBACK.services.
+   Email "Cek Harga" dikirim ke "email" lewat FormSubmit (lihat
+   fungsi sendViaFormSubmit) — wajib aktivasi 1x lewat email.
+   ============================================================ */
+
+/* ---------- App state ---------- */
+const STATE = {
+  lang:'id',
+  theme:'dark',
+  user:null,
+  adminPw:null,
+  settings:{ whatsapp:'6282150904713', instagram:'https://instagram.com/charstudio.id', ig_handle:'@charstudio.id', email:'charstudio.id@gmail.com', background:'on', brand:'CharStudio' },
+  about:{},
+  currentCategory:'all',
+  page:0,
+  loading:false,
+  hasMore:false
+};
+
+/* ---------- FALLBACK DATA (max 3) untuk Gemini Canvas / preview ---------- */
+const FALLBACK = {
+  bootstrap:{
+    settings:{ whatsapp:'6282150904713', instagram:'https://instagram.com/charstudio.id', ig_handle:'@charstudio.id', email:'charstudio.id@gmail.com', background:'on', brand:'CharStudio' },
+    about:{
+      intro_id:'Kami adalah studio kreatif yang menggabungkan desain, teknologi, dan automasi untuk membantu brand kamu tumbuh lebih cepat.',
+      intro_en:'We are a creative studio blending design, technology, and automation to help your brand grow faster.',
+      reason_1_id:'Desain Premium', reason_1_en:'Premium Design',
+      reason_1_desc_id:'Visual clean & modern yang bikin brand kamu naik kelas.', reason_1_desc_en:'Clean & modern visuals that elevate your brand.',
+      reason_2_id:'Cepat & Responsif', reason_2_en:'Fast & Responsive',
+      reason_2_desc_id:'Pengerjaan on-time dengan komunikasi mudah via WhatsApp.', reason_2_desc_en:'On-time delivery with easy WhatsApp communication.',
+      reason_3_id:'Harga Fleksibel', reason_3_en:'Flexible Pricing',
+      reason_3_desc_id:'Paket disesuaikan dengan budget kamu.', reason_3_desc_en:'Packages tailored to your budget.',
+      team_1_name:'Charles', team_1_role_id:'Founder & Lead Developer', team_1_role_en:'Founder & Lead Developer', team_1_photo:'',
+      team_2_name:'Aira', team_2_role_id:'Creative Designer', team_2_role_en:'Creative Designer', team_2_photo:'',
+      team_3_name:'Reza', team_3_role_id:'Video Editor & Motion', team_3_role_en:'Video Editor & Motion', team_3_photo:''
+    },
+    categories:{ 'Web App':2,'Social Media Design':2,'Editing':2,'AI Automation':2 },
+    totalServices:8
+  },
+  services:[
+    { id:'SRV-0001', kategori:'Web App', judul:'Sistem Kasir & Inventory UMKM', media:'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800&q=80', link:'https://example.com/demo-kasir', harga:'Rp 750.000 - Rp 2.500.000' },
+    { id:'SRV-0002', kategori:'Web App', judul:'Company Profile + Admin Panel', media:'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80', link:'https://example.com/demo-company', harga:'Rp 1.000.000 - Rp 3.500.000' },
+    { id:'SRV-0003', kategori:'Social Media Design', judul:'Paket Feed Instagram 12 Post', media:'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80', link:'https://example.com/portofolio-feed', harga:'Rp 300.000 - Rp 900.000' },
+    { id:'SRV-0004', kategori:'Social Media Design', judul:'Desain Logo & Brand Identity', media:'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80', link:'https://example.com/branding', harga:'Rp 500.000 - Rp 2.000.000' },
+    { id:'SRV-0005', kategori:'Editing', judul:'Editing Video Reels / TikTok', media:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80', link:'https://example.com/showreel', harga:'Rp 200.000 - Rp 800.000' },
+    { id:'SRV-0006', kategori:'Editing', judul:'Editing Video Company Profile', media:'https://images.unsplash.com/photo-1492115053309-da6a1b484f3c?w=800&q=80', link:'https://example.com/company-video', harga:'Rp 1.500.000 - Rp 5.000.000' },
+    { id:'SRV-0007', kategori:'AI Automation', judul:'Chatbot WhatsApp AI', media:'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=800&q=80', link:'https://example.com/ai-chatbot', harga:'Rp 1.000.000 - Rp 4.000.000' },
+    { id:'SRV-0008', kategori:'AI Automation', judul:'Automasi Laporan & Data', media:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80', link:'https://example.com/ai-report', harga:'Rp 800.000 - Rp 3.000.000' }
+  ]
+};
+
+const CAT_ICONS = { 'Web App':'🖥️', 'Social Media Design':'🎨', 'Editing':'🎬', 'AI Automation':'🤖' };
+
+/* ---------- Detect backend availability (Gemini Canvas friendly) ---------- */
+function hasBackend(){
+  return (typeof google !== 'undefined') && google.script && google.script.run;
+}
+
+/** Promise wrapper untuk google.script.run dengan fallback. */
+function callBackend(fnName, args, fallbackFn){
+  return new Promise((resolve)=>{
+    if(hasBackend()){
+      google.script.run
+        .withSuccessHandler(r=>resolve(r))
+        .withFailureHandler(err=>{ console.warn('Backend error:',err); resolve(fallbackFn? fallbackFn():null); })
+        [fnName].apply(null, args||[]);
+    } else {
+      // Preview / Gemini Canvas mode
+      resolve(fallbackFn? fallbackFn():null);
+    }
+  });
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', init);
+
+async function init(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // restore prefs (in-memory only; no storage APIs)
+  applyTheme(STATE.theme);
+  applyLang(STATE.lang);
+
+  // Load bootstrap
+  const boot = await callBackend('getBootstrap', [], ()=>FALLBACK.bootstrap);
+  if(boot){
+    STATE.settings = boot.settings || STATE.settings;
+    STATE.about = boot.about || {};
+    renderBrand();
+    renderContacts();
+    renderCategories(boot.categories || {});
+    renderAbout();
+    applyBackgroundSetting();
+  }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function nav(target){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+  document.getElementById('sec-'+target).classList.add('show');
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    l.classList.toggle('active', l.dataset.nav===target);
+  });
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  if(target==='profile') refreshProfileView();
+}
+
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function toggleTheme(){
+  STATE.theme = STATE.theme==='dark' ? 'light' : 'dark';
+  applyTheme(STATE.theme);
+}
+function applyTheme(t){
+  document.body.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t==='dark' ? '🌙' : '☀️';
+}
+
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function toggleLang(){
+  STATE.lang = STATE.lang==='id' ? 'en' : 'id';
+  applyLang(STATE.lang);
+}
+function applyLang(lang){
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(dict[k]!==undefined) el.textContent = dict[k];
+  });
+  document.getElementById('langFlag').textContent = lang==='id' ? '🇮🇩' : '🇬🇧';
+  document.getElementById('langCode').textContent = lang==='id' ? 'ID' : 'EN';
+  document.documentElement.lang = lang;
+  // re-render dynamic parts that contain language-specific text
+  renderAbout();
+  if(STATE.currentCategory && document.getElementById('portfolioView').style.display!=='none'){
+    // labels on chips
+    renderFilterChips();
+  }
+}
+function t(key){ return I18N[STATE.lang][key] || key; }
+
+/* ============================================================
+   BRAND
+   ============================================================ */
+function renderBrand(){
+  const b = STATE.settings.brand || 'CharStudio';
+  document.getElementById('brandLabel').textContent = b;
+  document.getElementById('footBrand').textContent = b;
+  document.getElementById('footCopyBrand').textContent = b;
+  const ig = document.getElementById('footIg');
+  if(STATE.settings.instagram){ ig.href = STATE.settings.instagram; }
+}
+
+function renderContacts(){
+  const s = STATE.settings || {};
+  // WhatsApp
+  const waNum = normalizeWa(s.whatsapp);
+  const ctWa = document.getElementById('ctWa');
+  const ctWaVal = document.getElementById('ctWaVal');
+  if(ctWa && ctWaVal){
+    if(waNum){
+      ctWa.href = 'https://wa.me/' + waNum;
+      ctWa.style.display = 'flex';
+      // tampilkan dengan format +62 ...
+      ctWaVal.textContent = '+' + waNum;
+    } else { ctWa.style.display = 'none'; }
+  }
+  // Instagram
+  const ctIg = document.getElementById('ctIg');
+  const ctIgVal = document.getElementById('ctIgVal');
+  if(ctIg && ctIgVal){
+    const handle = (s.ig_handle||'').trim();
+    let url = (s.instagram||'').trim();
+    if(!url && handle){ url = 'https://instagram.com/' + handle.replace(/^@/,''); }
+    if(url){
+      ctIg.href = url;
+      ctIg.style.display = 'flex';
+      ctIgVal.textContent = handle || url.replace(/^https?:\/\/(www\.)?instagram\.com\//,'@').replace(/\/$/,'');
+    } else { ctIg.style.display = 'none'; }
+  }
+  // Email
+  const ctMail = document.getElementById('ctMail');
+  const ctMailVal = document.getElementById('ctMailVal');
+  if(ctMail && ctMailVal){
+    const mail = (s.email||'').trim();
+    if(mail){
+      ctMail.href = 'mailto:' + mail;
+      ctMail.style.display = 'flex';
+      ctMailVal.textContent = mail;
+    } else { ctMail.style.display = 'none'; }
+  }
+}
+
+function applyBackgroundSetting(){ applyBackgroundState(STATE.settings.background); }
+function applyBackgroundState(val){
+  const bg = document.getElementById('bgPattern');
+  if(val==='off') bg.classList.add('off'); else bg.classList.remove('off');
+}
+
+/* ============================================================
+   CATEGORIES (Home)
+   ============================================================ */
+function renderCategories(catCount){
+  const order = ['Web App','Social Media Design','Editing','AI Automation'];
+  const wrap = document.getElementById('catCards');
+  wrap.innerHTML = '';
+  order.forEach(cat=>{
+    const count = catCount[cat] || 0;
+    const card = document.createElement('div');
+    card.className = 'cat-card';
+    card.onclick = ()=>openPortfolio(cat);
+    card.innerHTML = `
+      <div class="cat-arrow">↗</div>
+      <div class="cat-icon">${CAT_ICONS[cat]||'✨'}</div>
+      <h3>${cat}</h3>
+      <div class="cat-count">${count} ${STATE.lang==='id'?'portfolio':'projects'}</div>`;
+    wrap.appendChild(card);
+  });
+}
+
+/* ============================================================
+   PORTFOLIO (server-side filter + infinite scroll)
+   ============================================================ */
+function openPortfolio(category){
+  STATE.currentCategory = category;
+  STATE.page = 0;
+  STATE.hasMore = false;
+  document.getElementById('portfolioView').style.display = 'block';
+  document.getElementById('consultBox').style.display = 'none';
+  document.getElementById('portGrid').innerHTML = '';
+  renderFilterChips();
+  document.getElementById('portfolioView').scrollIntoView({behavior:'smooth'});
+  loadServices(true);
+}
+function closePortfolio(){
+  document.getElementById('portfolioView').style.display = 'none';
+  document.getElementById('consultBox').style.display = 'block';
+  document.getElementById('catCards').scrollIntoView({behavior:'smooth'});
+}
+
+function renderFilterChips(){
+  const cats = ['all','Web App','Social Media Design','Editing','AI Automation'];
+  const labels = { all: STATE.lang==='id'?'Semua':'All' };
+  const wrap = document.getElementById('filterChips');
+  wrap.innerHTML = '';
+  cats.forEach(c=>{
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (c===STATE.currentCategory?' active':'');
+    chip.textContent = labels[c] || c;
+    chip.onclick = ()=>{ STATE.currentCategory=c; STATE.page=0; document.getElementById('portGrid').innerHTML=''; renderFilterChips(); loadServices(true); };
+    wrap.appendChild(chip);
+  });
+}
+
+async function loadServices(reset){
+  if(STATE.loading) return;
+  STATE.loading = true;
+  const grid = document.getElementById('portGrid');
+  const moreWrap = document.getElementById('loadMoreWrap');
+  moreWrap.innerHTML = '';
+
+  // skeletons
+  if(reset){
+    grid.innerHTML = '';
+    for(let i=0;i<3;i++){ const sk=document.createElement('div'); sk.className='skeleton sk-card'; grid.appendChild(sk); }
+  }
+
+  const cat = STATE.currentCategory, page = STATE.page;
+  const res = await callBackend('getServices', [cat, page], ()=>fallbackServices(cat,page));
+
+  if(reset) grid.innerHTML = '';
+
+  if(!res || !res.items || res.items.length===0){
+    if(grid.children.length===0){
+      grid.innerHTML = `<div class="muted-note" style="grid-column:1/-1">${STATE.lang==='id'?'Belum ada portfolio di kategori ini.':'No portfolio in this category yet.'}</div>`;
+    }
+    STATE.loading=false; return;
+  }
+
+  res.items.forEach((s,i)=> grid.appendChild(buildPortCard(s, page*6 + i + 1)));
+  STATE.hasMore = res.hasMore;
+  STATE.page = page + 1;
+
+  if(STATE.hasMore){
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-ghost';
+    btn.innerHTML = `<span>${STATE.lang==='id'?'Muat Lebih Banyak':'Load More'}</span> ↓`;
+    btn.onclick = ()=>loadServices(false);
+    moreWrap.appendChild(btn);
+  } else if(res.total>0){
+    moreWrap.innerHTML = `<div class="muted-note">${STATE.lang==='id'?'Semua portfolio sudah ditampilkan ✦':'End of portfolio ✦'}</div>`;
+  }
+  STATE.loading=false;
+}
+
+function buildPortCard(s, num){
+  const card = document.createElement('div');
+  card.className = 'port-card';
+  const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(s.media||'');
+  const media = isVideo
+    ? `<video src="${s.media}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" style="width:100%;height:100%;object-fit:cover"></video>`
+    : `<img src="${s.media||''}" alt="${escapeHtml(s.judul)}" loading="lazy" onerror="this.style.opacity=0">`;
+  card.innerHTML = `
+    <div class="port-media">
+      <span class="num">${num}</span>
+      <span class="cat-tag">${s.kategori}</span>
+      ${media}
+    </div>
+    <div class="port-body">
+      <h3>${escapeHtml(s.judul)}</h3>
+      <div class="port-foot">
+        <span class="port-price">${escapeHtml(s.harga||'-')}</span>
+        ${s.link?`<a class="port-link" href="${s.link}" target="_blank" rel="noopener">${STATE.lang==='id'?'Lihat':'View'} →</a>`:''}
+      </div>
+    </div>`;
+  return card;
+}
+
+function fallbackServices(cat, page){
+  let items = FALLBACK.services.slice();
+  if(cat && cat!=='all') items = items.filter(s=>s.kategori===cat);
+  const slice = items.slice(page*6, page*6+6);
+  return { items:slice, page, hasMore:(page*6+6)<items.length, total:items.length };
+}
+
+/* ============================================================
+   CONSULT → WhatsApp
+   ============================================================ */
+function scrollToConsult(){
+  if(document.getElementById('portfolioView').style.display!=='none') closePortfolio();
+  setTimeout(()=>document.getElementById('consultBox').scrollIntoView({behavior:'smooth'}),120);
+}
+
+/* ============================================================
+   WHATSAPP HELPER
+   - Normalisasi nomor (0xxx -> 62xxx, buang non-digit)
+   - Buka link dengan andal di dalam iframe Apps Script
+     (window.open sering diblokir popup blocker di sandbox,
+      jadi kita pakai klik anchor asli + fallback window.top)
+   ============================================================ */
+function normalizeWa(raw){
+  let n = String(raw||'').replace(/\D/g,'');   // sisakan angka saja
+  if(!n) return '';
+  if(n.charAt(0)==='0') n = '62' + n.slice(1); // 08xxx -> 628xxx
+  if(n.slice(0,2)==='62'){ /* sudah benar */ }
+  else if(n.charAt(0)==='8') n = '62' + n;     // 8xxx -> 628xxx
+  return n;
+}
+
+function openWhatsApp(text){
+  const adminWa = normalizeWa(STATE.settings.whatsapp);
+  if(!adminWa){
+    toast(STATE.lang==='id'
+      ? 'Nomor WhatsApp admin belum diisi. Atur di menu Admin → Kontak.'
+      : 'Admin WhatsApp number is not set yet. Configure it in Admin → Contact.','err');
+    return false;
+  }
+  const url = `https://wa.me/${adminWa}?text=${encodeURIComponent(text)}`;
+  // Metode andal di iframe: buat <a target="_blank"> lalu klik sungguhan
+  try{
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }catch(e){
+    // Fallback terakhir: arahkan tab teratas (keluar dari sandbox iframe)
+    try{ window.top.location.href = url; }catch(e2){ window.location.href = url; }
+  }
+  return true;
+}
+
+async function submitConsult(){
+  // Safe data passing: ekstrak nilai primitif dulu
+  const nama = String(document.getElementById('cName').value||'').trim();
+  const email = String(document.getElementById('cEmail').value||'').trim();
+  const wa = String(document.getElementById('cWa').value||'').trim();
+  const idea = String(document.getElementById('cIdea').value||'').trim();
+
+  if(!nama || !wa){
+    toast(STATE.lang==='id'?'Isi minimal Nama dan No WhatsApp.':'Please fill Name and WhatsApp No.','err');
+    return;
+  }
+
+  const btn = document.getElementById('btnConsult');
+  const oldHtml = btn ? btn.innerHTML : '';
+  if(btn){
+    btn.disabled = true;
+    btn.style.opacity = '.7';
+    btn.innerHTML = (STATE.lang==='id'?'Mengirim...':'Sending...');
+  }
+
+  let res;
+  if(hasBackend()){
+    // Mode Google Apps Script: kirim via MailApp (backend)
+    res = await callBackend('sendConsultEmail', [{nama, email, nohp:wa, idea}], ()=>({ok:false}));
+  } else {
+    // Mode standalone / Vercel: kirim email via FormSubmit (tanpa server)
+    res = await sendViaFormSubmit({nama, email, wa, idea});
+  }
+
+  if(btn){
+    btn.disabled = false;
+    btn.style.opacity = '';
+    btn.innerHTML = oldHtml;
+  }
+
+  if(res && res.ok){
+    // reset form
+    ['cName','cEmail','cWa','cIdea'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    toast(STATE.lang==='id'
+      ? 'Berhasil terkirim, nanti admin hubungi ke WhatsApp.'
+      : 'Sent successfully, admin will contact you via WhatsApp.','ok');
+  }else{
+    toast((res&&res.message) || (STATE.lang==='id'?'Gagal mengirim. Coba lagi.':'Failed to send. Try again.'),'err');
+  }
+}
+
+/**
+ * Kirim data konsultasi ke email admin via FormSubmit (https://formsubmit.co).
+ * Jalan 100% di browser, tanpa server — cocok untuk hosting statis (Vercel/Netlify).
+ * CATATAN: pengiriman PERTAMA kali, FormSubmit mengirim email konfirmasi ke
+ * alamat tujuan. Buka email itu & klik tombol aktivasi SEKALI. Setelah aktif,
+ * semua kiriman berikutnya langsung masuk otomatis.
+ */
+async function sendViaFormSubmit(d){
+  const target = (STATE.settings.email||'').trim();
+  if(!target){
+    return { ok:false, message:(STATE.lang==='id'?'Email tujuan belum diatur.':'Target email is not set.') };
+  }
+  const brand = STATE.settings.brand || 'CharStudio';
+  const payload = {
+    _subject: '[' + brand + '] Konsultasi Baru dari ' + d.nama,
+    _template: 'table',
+    _captcha: 'false',
+    Nama: d.nama,
+    Email: d.email || '-',
+    No_WhatsApp: d.wa,
+    Ide_Kebutuhan: d.idea || '-',
+    Sumber: brand + ' Website'
+  };
+  try{
+    const r = await fetch('https://formsubmit.co/ajax/' + target, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await r.json().catch(()=>({}));
+    // FormSubmit mengembalikan success sebagai string "true" atau boolean true
+    const ok = data && (data.success === true || data.success === 'true' || String(data.success).toLowerCase()==='true');
+    if(ok){ return { ok:true }; }
+    return { ok:false, message:(data && data.message) || (STATE.lang==='id'?'Gagal mengirim. Coba lagi.':'Failed to send. Try again.') };
+  }catch(err){
+    return { ok:false, message:(STATE.lang==='id'?'Tidak ada koneksi. Coba lagi.':'No connection. Try again.') };
+  }
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+function renderAbout(){
+  const a = STATE.about || {};
+  const L = STATE.lang;
+  const intro = a['intro_'+L] || a['intro_id'] || '—';
+  const introEl = document.getElementById('aboutIntro');
+  if(introEl) introEl.textContent = intro;
+
+  // reasons
+  const rWrap = document.getElementById('reasonGrid');
+  if(rWrap){
+    rWrap.innerHTML='';
+    for(let i=1;i<=3;i++){
+      const title = a[`reason_${i}_${L}`] || a[`reason_${i}_id`] || '';
+      const desc = a[`reason_${i}_desc_${L}`] || a[`reason_${i}_desc_id`] || '';
+      if(!title) continue;
+      const card=document.createElement('div');
+      card.className='reason-card';
+      card.innerHTML=`<div class="reason-num">0${i}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p>`;
+      rWrap.appendChild(card);
+    }
+  }
+
+  // team
+  const tWrap = document.getElementById('teamGrid');
+  if(tWrap){
+    tWrap.innerHTML='';
+    for(let i=1;i<=3;i++){
+      const name = a[`team_${i}_name`];
+      if(!name) continue;
+      const role = a[`team_${i}_role_${L}`] || a[`team_${i}_role_id`] || '';
+      const photo = a[`team_${i}_photo`];
+      const avatar = photo
+        ? `<img src="${photo}" alt="${escapeHtml(name)}">`
+        : `<svg viewBox="0 0 100 95"><use href="#sMark"/></svg>`;
+      const card=document.createElement('div');
+      card.className='team-card';
+      card.innerHTML=`<div class="team-photo">${avatar}</div><h3>${escapeHtml(name)}</h3><div class="team-role">${escapeHtml(role)}</div>`;
+      tWrap.appendChild(card);
+    }
+  }
+}
+
+/* ============================================================
+   AUTH (Profile)
+   ============================================================ */
+function switchAuth(which){
+  const isLogin = which==='login';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabReg').classList.toggle('active', !isLogin);
+  document.getElementById('loginForm').style.display = isLogin?'block':'none';
+  document.getElementById('regForm').style.display = isLogin?'none':'block';
+}
+
+async function doLogin(){
+  const email = String(document.getElementById('lEmail').value||'').trim();
+  const password = String(document.getElementById('lPass').value||'');
+  if(!email||!password){ toast(STATE.lang==='id'?'Isi email & password.':'Enter email & password.','err'); return; }
+
+  const res = await callBackend('loginUser', [{email,password}], ()=>fallbackLogin(email,password));
+  if(res && res.ok){
+    STATE.user = res.user;
+    toast(res.message || 'OK','ok');
+    refreshProfileView();
+  } else {
+    toast((res&&res.message) || (STATE.lang==='id'?'Login gagal.':'Login failed.'),'err');
+  }
+}
+
+async function doRegister(){
+  const nama = String(document.getElementById('rName').value||'').trim();
+  const email = String(document.getElementById('rEmail').value||'').trim();
+  const nohp = String(document.getElementById('rWa').value||'').trim();
+  const password = String(document.getElementById('rPass').value||'');
+  if(!nama||!email||!password){ toast(STATE.lang==='id'?'Lengkapi data dulu.':'Please complete the form.','err'); return; }
+
+  const res = await callBackend('registerUser', [{nama,email,nohp,password}], ()=>fallbackRegister(nama,email,nohp,password));
+  if(res && res.ok){
+    STATE.user = res.user;
+    toast(res.message||'OK','ok');
+    refreshProfileView();
+  } else {
+    toast((res&&res.message)||(STATE.lang==='id'?'Registrasi gagal.':'Registration failed.'),'err');
+  }
+}
+
+function doLogout(){
+  STATE.user = null;
+  refreshProfileView();
+  toast(STATE.lang==='id'?'Berhasil keluar.':'Signed out.','ok');
+}
+
+function refreshProfileView(){
+  const loggedIn = !!STATE.user;
+  document.getElementById('authWrap').style.display = loggedIn?'none':'block';
+  document.getElementById('profileCard').style.display = loggedIn?'block':'none';
+  if(loggedIn){
+    const u = STATE.user;
+    document.getElementById('pName').textContent = u.nama;
+    document.getElementById('pEmail').textContent = u.email;
+    document.getElementById('pPhone').textContent = u.nohp||'-';
+    const isReseller = String(u.status||'').toLowerCase()==='reseller';
+    document.getElementById('pStatus').textContent = isReseller ? (STATE.lang==='id'?'Reseller':'Reseller') : 'Regular';
+    const badge = document.getElementById('pBadge');
+    badge.textContent = isReseller ? '★ Reseller' : 'Regular';
+    badge.className = 'badge ' + (isReseller?'res':'reg');
+    document.getElementById('resellerBtn').style.display = isReseller?'inline-flex':'none';
+  }
+}
+
+function contactReseller(){
+  const u = STATE.user || {};
+  const msg = STATE.lang==='id'
+    ? `Halo Admin, saya ${u.nama||''} (reseller). Saya ingin menanyakan program reseller ${STATE.settings.brand||'CharStudio'}.`
+    : `Hi Admin, I'm ${u.nama||''} (reseller). I'd like to ask about the ${STATE.settings.brand||'CharStudio'} reseller program.`;
+  openWhatsApp(msg);
+}
+
+/* fallback auth (preview mode) */
+const FALLBACK_USERS = [
+  { id:'USR-0001', nama:'Demo User', email:'demo@charstudio.id', password:'demo123', nohp:'6281234567890', status:'Regular' },
+  { id:'USR-0002', nama:'Reseller Sample', email:'reseller@charstudio.id', password:'reseller123', nohp:'6289876543210', status:'Reseller' }
+];
+function fallbackLogin(email,password){
+  const e=email.toLowerCase();
+  const u=FALLBACK_USERS.find(x=>x.email.toLowerCase()===e && x.password===password);
+  if(u) return { ok:true, message:'Login (preview)', user:{id:u.id,nama:u.nama,email:u.email,nohp:u.nohp,status:u.status} };
+  return { ok:false, message:STATE.lang==='id'?'Email atau password salah. (Coba demo@charstudio.id / demo123)':'Wrong email or password. (Try demo@charstudio.id / demo123)' };
+}
+function fallbackRegister(nama,email,nohp,password){
+  if(FALLBACK_USERS.some(x=>x.email.toLowerCase()===email.toLowerCase()))
+    return { ok:false, message:STATE.lang==='id'?'Email sudah terdaftar.':'Email already registered.' };
+  const u={ id:'USR-'+String(FALLBACK_USERS.length+1).padStart(4,'0'), nama,email,nohp,password,status:'Regular' };
+  FALLBACK_USERS.push(u);
+  return { ok:true, message:STATE.lang==='id'?'Registrasi berhasil (preview).':'Registered (preview).', user:{id:u.id,nama,email,nohp,status:'Regular'} };
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+async function doAdminLogin(){
+  const pw = String(document.getElementById('adminPw').value||'');
+  if(!pw){ toast(STATE.lang==='id'?'Masukkan password.':'Enter password.','err'); return; }
+  const res = await callBackend('verifyAdmin', [pw], ()=>fallbackAdmin(pw));
+  if(res && res.ok){
+    STATE.adminPw = pw;
+    document.getElementById('adminLock').style.display='none';
+    document.getElementById('adminDash').classList.add('show');
+    loadAdminDashboard();
+    loadAdminServices();
+    loadAdminSettings();
+    loadAdminAbout();
+  } else {
+    toast((res&&res.message)||(STATE.lang==='id'?'Password salah.':'Wrong password.'),'err');
+  }
+}
+function fallbackAdmin(pw){ return pw==='admin123' ? {ok:true} : {ok:false, message:STATE.lang==='id'?'Password salah. (preview: admin123)':'Wrong password. (preview: admin123)'}; }
+
+function adminTab(pane){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.toggle('active', t.dataset.pane===pane));
+  document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('show'));
+  document.getElementById('pane-'+pane).classList.add('show');
+}
+
+async function loadAdminDashboard(){
+  const d = await callBackend('getAdminDashboard', [STATE.adminPw], ()=>({totalUsers:2,totalReseller:1,totalServices:7,totalClicks:0}));
+  if(!d) return;
+  animateStat('stUsers', d.totalUsers);
+  animateStat('stReseller', d.totalReseller);
+  animateStat('stServices', d.totalServices);
+  animateStat('stClicks', d.totalClicks);
+}
+function animateStat(id,val){
+  const el=document.getElementById(id); val=val||0;
+  let cur=0; const step=Math.max(1,Math.ceil(val/24));
+  const iv=setInterval(()=>{ cur+=step; if(cur>=val){cur=val;clearInterval(iv);} el.textContent=cur; },24);
+}
+
+async function loadAdminServices(){
+  const list = await callBackend('adminListServices', [STATE.adminPw], ()=>FALLBACK.services.map((s,i)=>({row:i+2,...s})));
+  const body = document.getElementById('admSvcBody');
+  body.innerHTML='';
+  (list||[]).forEach(s=>{
+    const tr=document.createElement('tr');
+    const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(s.media||'');
+    const thumb = isVideo ? `<div class="adm-thumb" style="display:grid;place-items:center">🎬</div>`
+                          : `<img class="adm-thumb" src="${s.media||''}" onerror="this.style.opacity=.3">`;
+    tr.innerHTML=`
+      <td style="font-weight:600;font-size:.82rem">${s.id}</td>
+      <td>${thumb}</td>
+      <td>${escapeHtml(s.judul||'')}</td>
+      <td><span class="chip" style="font-size:.72rem;padding:4px 10px">${s.kategori||''}</span></td>
+      <td style="font-size:.84rem">${escapeHtml(s.harga||'')}</td>
+      <td style="white-space:nowrap;display:flex;gap:6px">
+        <button class="icon-btn" title="Edit" onclick='editService(${JSON.stringify(s).replace(/'/g,"&#39;")})'>✏️</button>
+        <button class="icon-btn del" title="Hapus" onclick="deleteService(${s.row})">🗑️</button>
+      </td>`;
+    body.appendChild(tr);
+  });
+  if(!list || list.length===0){
+    body.innerHTML=`<tr><td colspan="6" class="muted-note">${STATE.lang==='id'?'Belum ada jasa.':'No services yet.'}</td></tr>`;
+  }
+}
+
+function openServiceModal(){
+  document.getElementById('svcModalTitle').textContent = t('modal_add');
+  document.getElementById('svcRow').value='';
+  ['svcTitle','svcMedia','svcLink','svcPrice'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('svcCat').value='Web App';
+  openModal('svcModal');
+}
+function editService(s){
+  document.getElementById('svcModalTitle').textContent = t('modal_edit');
+  document.getElementById('svcRow').value = s.row;
+  document.getElementById('svcCat').value = s.kategori||'Web App';
+  document.getElementById('svcTitle').value = s.judul||'';
+  document.getElementById('svcMedia').value = s.media||'';
+  document.getElementById('svcLink').value = s.link||'';
+  document.getElementById('svcPrice').value = s.harga||'';
+  openModal('svcModal');
+}
+async function saveService(){
+  const row = document.getElementById('svcRow').value;
+  const data = {
+    row: row,
+    kategori: document.getElementById('svcCat').value,
+    judul: String(document.getElementById('svcTitle').value||'').trim(),
+    media: String(document.getElementById('svcMedia').value||'').trim(),
+    link: String(document.getElementById('svcLink').value||'').trim(),
+    harga: String(document.getElementById('svcPrice').value||'').trim()
+  };
+  if(!data.judul){ toast(STATE.lang==='id'?'Judul wajib diisi.':'Title is required.','err'); return; }
+
+  const fn = row ? 'adminUpdateService' : 'adminAddService';
+  const res = await callBackend(fn, [STATE.adminPw, data], ()=>({ok:true}));
+  if(res && res.ok){
+    closeModal('svcModal');
+    toast(STATE.lang==='id'?'Tersimpan.':'Saved.','ok');
+    loadAdminServices(); loadAdminDashboard();
+  } else { toast(STATE.lang==='id'?'Gagal menyimpan.':'Failed to save.','err'); }
+}
+async function deleteService(row){
+  if(!confirm(STATE.lang==='id'?'Hapus jasa ini?':'Delete this service?')) return;
+  const res = await callBackend('adminDeleteService', [STATE.adminPw, row], ()=>({ok:true}));
+  if(res && res.ok){ toast(STATE.lang==='id'?'Dihapus.':'Deleted.','ok'); loadAdminServices(); loadAdminDashboard(); }
+  else toast(STATE.lang==='id'?'Gagal menghapus.':'Failed to delete.','err');
+}
+
+async function loadAdminSettings(){
+  document.getElementById('setWa').value = STATE.settings.whatsapp||'';
+  document.getElementById('setEmail').value = STATE.settings.email||'';
+  document.getElementById('setIg').value = STATE.settings.instagram||'';
+  document.getElementById('setIgHandle').value = STATE.settings.ig_handle||'';
+  document.getElementById('setBrand').value = STATE.settings.brand||'';
+  document.getElementById('setBg').value = STATE.settings.background||'on';
+}
+async function saveSettings(){
+  const data = {
+    whatsapp: normalizeWa(document.getElementById('setWa').value),
+    email: String(document.getElementById('setEmail').value||'').trim(),
+    instagram: String(document.getElementById('setIg').value||'').trim(),
+    ig_handle: String(document.getElementById('setIgHandle').value||'').trim(),
+    brand: String(document.getElementById('setBrand').value||'').trim()||'CharStudio',
+    background: document.getElementById('setBg').value
+  };
+  const res = await callBackend('adminUpdateSettings', [STATE.adminPw, data], ()=>({ok:true}));
+  if(res && res.ok){
+    STATE.settings = Object.assign(STATE.settings, data);
+    renderBrand(); renderContacts(); applyBackgroundState(data.background);
+    toast(STATE.lang==='id'?'Settings tersimpan.':'Settings saved.','ok');
+  } else toast(STATE.lang==='id'?'Gagal menyimpan.':'Failed.','err');
+}
+async function changeAdminPw(){
+  const np = String(document.getElementById('setNewPw').value||'');
+  if(np.length<5){ toast(STATE.lang==='id'?'Min. 5 karakter.':'Min 5 chars.','err'); return; }
+  const res = await callBackend('adminChangePassword', [STATE.adminPw, np], ()=>({ok:true}));
+  if(res && res.ok){ STATE.adminPw=np; document.getElementById('setNewPw').value=''; toast(STATE.lang==='id'?'Password diperbarui.':'Password updated.','ok'); }
+  else toast((res&&res.message)||(STATE.lang==='id'?'Gagal.':'Failed.'),'err');
+}
+
+async function loadAdminAbout(){
+  const a = await callBackend('adminGetAbout', [STATE.adminPw], ()=>STATE.about);
+  STATE.about = a || STATE.about;
+  document.getElementById('abIntroId').value = STATE.about.intro_id||'';
+  document.getElementById('abIntroEn').value = STATE.about.intro_en||'';
+  // team editor
+  const wrap = document.getElementById('abTeamWrap');
+  wrap.innerHTML='';
+  for(let i=1;i<=3;i++){
+    const div=document.createElement('div');
+    div.style.cssText='border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px';
+    div.innerHTML=`
+      <div style="font-family:var(--font-display);font-weight:700;font-size:.82rem;color:var(--text-faint);margin-bottom:10px">${STATE.lang==='id'?'Anggota':'Member'} ${i}</div>
+      <div class="form-grid2">
+        <div class="form-row"><label>${t('name')}</label><input class="input" id="abT${i}Name" value="${escapeAttr(STATE.about['team_'+i+'_name']||'')}"></div>
+        <div class="form-row"><label>${STATE.lang==='id'?'Jabatan':'Role'}</label><input class="input" id="abT${i}Role" value="${escapeAttr(STATE.about['team_'+i+'_role_id']||'')}"></div>
+      </div>
+      <div class="form-row"><label>Foto URL</label><input class="input" id="abT${i}Photo" value="${escapeAttr(STATE.about['team_'+i+'_photo']||'')}" placeholder="https://..."></div>`;
+    wrap.appendChild(div);
+  }
+}
+async function saveAbout(){
+  const kv = {
+    intro_id: String(document.getElementById('abIntroId').value||''),
+    intro_en: String(document.getElementById('abIntroEn').value||'')
+  };
+  for(let i=1;i<=3;i++){
+    kv['team_'+i+'_name'] = String(document.getElementById('abT'+i+'Name').value||'');
+    kv['team_'+i+'_role_id'] = String(document.getElementById('abT'+i+'Role').value||'');
+    kv['team_'+i+'_role_en'] = String(document.getElementById('abT'+i+'Role').value||'');
+    kv['team_'+i+'_photo'] = String(document.getElementById('abT'+i+'Photo').value||'');
+  }
+  const res = await callBackend('adminUpdateAbout', [STATE.adminPw, kv], ()=>({ok:true}));
+  if(res && res.ok){
+    STATE.about = Object.assign(STATE.about, kv);
+    renderAbout();
+    toast(STATE.lang==='id'?'About tersimpan.':'About saved.','ok');
+  } else toast(STATE.lang==='id'?'Gagal menyimpan.':'Failed.','err');
+}
+
+/* ============================================================
+   MODAL & TOAST & UTIL
+   ============================================================ */
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+let toastTimer=null;
+function toast(msg, type){
+  const el=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').textContent = type==='err'?'⚠️':'✓';
+  el.className = 'show ' + (type||'ok');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ el.className=''; }, 3200);
+}
+
+function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s); }
+
+// close modal on backdrop click
+document.addEventListener('click', e=>{
+  if(e.target.classList && e.target.classList.contains('modal-back')) e.target.classList.remove('show');
+});
+</script>
+</body>
+</html>
